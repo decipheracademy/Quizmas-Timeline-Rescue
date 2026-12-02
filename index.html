@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#061a3a">
+<title>Timeline Rescue · Quizmas Game Hub</title>
+<meta name="description" content="Quizmas Season 3 · Video Editing: fix the messy Quizmas Event Day timeline. Levels for Basic 1 to SS 3.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- 1. LOADER -->
+<section id="loader" class="screen active" aria-live="polite">
+  <div class="loader-card">
+    <div class="reel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <p class="season">QUIZMAS SEASON 3</p>
+    <h1 class="loader-title">Unwrap the Future</h1>
+    <div class="loader-bar" role="progressbar" aria-label="Loading the game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="loader-fill"></div></div>
+    <p class="loader-status"><span id="loaderText">Loading the footage…</span> <b id="loaderPct">0%</b></p>
+  </div>
+</section>
+
+<!-- 2. FILM LEADER + INTRO -->
+<section id="intro" class="screen">
+  <div class="leader" id="leader">
+    <div class="leader-dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" class="dial-ring"/><line x1="100" y1="0" x2="100" y2="200" class="dial-cross"/><line x1="0" y1="100" x2="200" y2="100" class="dial-cross"/><path id="sweep" class="dial-sweep" d="M100 100 L100 12 A88 88 0 0 1 100 12 Z"/></svg><b id="leaderNum">3</b></div>
+    <button class="tap-btn" id="rollBtn"><span class="tap-dot"></span>Tap to roll the film</button>
+  </div>
+  <div class="clapper" id="clapper" aria-hidden="true">
+    <div class="clap-top"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="clap-body"><span>QUIZMAS · VIDEO EDITING</span><b>SCENE 1 · TAKE 1</b><em>ACTION!</em></div>
+  </div>
+  <div class="intro-inner" id="introInner" hidden>
+    <p class="track-tag" id="trackTag">Video Editing Track · Game 1 · Levels for Basic 1 to SS 3</p>
+    <h1 class="title"><span>TIMELINE</span><span>RESCUE</span></h1>
+    <p class="subtitle">Fix the Edit</p>
+    <p class="objective">The Quizmas Event Day video is a mess! Spot the problems, repair the timeline and add the finishing transitions before the big screening.</p>
+    <ul class="steps-mini">
+      <li><b>1</b>Spot the problem</li>
+      <li><b>2</b>Repair the timeline</li>
+      <li><b>3</b>Finish the flow</li>
+    </ul>
+    <button class="btn btn-gold btn-big" id="startBtn">Start Game</button>
+  </div>
+</section>
+
+<!-- 3. ENTRY -->
+<section id="entry" class="screen">
+  <form class="panel entry-panel" id="entryForm" novalidate>
+    <p class="badge-top">🎬 EDITOR'S PASS</p>
+    <h2>Who's editing?</h2>
+    <p class="muted">Your first game is your official Quizmas score.</p>
+    <label for="playerName">Your name</label>
+    <input id="playerName" autocomplete="name" maxlength="40" placeholder="e.g. Ada Okafor" required>
+    <label for="quizmasId">Quizmas ID</label>
+    <input id="quizmasId" autocomplete="off" maxlength="20" placeholder="e.g. QZ-1024" required>
+    <label id="gradeLabel">Your class</label>
+    <div class="grade-picker" id="gradePicker" role="group" aria-labelledby="gradeLabel"></div>
+    <p class="band-note" id="bandNote" aria-live="polite"></p>
+    <p class="form-error" id="entryError" role="alert"></p>
+    <p class="attempt-note" id="attemptNote"></p>
+    <button class="btn btn-gold" type="submit" id="entryBtn">Continue</button>
+  </form>
+</section>
+
+<!-- 4. EDITOR -->
+<section id="game" class="screen">
+  <header class="hud">
+    <div class="stage-info"><span class="stage-num" id="stageNum">Stage 1 of 3</span><b id="stageTitle">Spot the Problem</b></div>
+    <div class="hud-right">
+      <span class="band-tag" id="bandTag"></span>
+      <div class="timer" id="timer"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="t-bg"/><circle cx="18" cy="18" r="15.5" class="t-fg" id="timerRing"/></svg><b id="timerText">1:00</b></div>
+      <button class="icon-btn" id="muteBtn" aria-label="Sound on"><span>🔊</span></button>
+    </div>
+  </header>
+  <div class="work">
+    <div class="viewer">
+      <div class="screen-wrap"><canvas id="preview" width="640" height="360" aria-label="Video preview"></canvas><div class="frame-tag" id="frameTag"></div></div>
+      <div class="transport">
+        <button class="tbtn" id="stepBack" aria-label="Back 0.1 seconds">⏮</button>
+        <button class="tbtn play" id="playBtn" aria-label="Play">▶</button>
+        <button class="tbtn" id="stepFwd" aria-label="Forward 0.1 seconds">⏭</button>
+        <span class="tc" id="timecode">00:00.0 / 00:00.0</span>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="side-body" id="sideBody"></div>
+      <div class="side-actions" id="sideActions"></div>
+    </aside>
+  </div>
+  <div class="editbar" id="editbar">
+    <div class="tools">
+      <button class="tool" id="splitBtn" title="Split at the playhead (S)">✂ <span>Split</span></button>
+      <button class="tool" id="deleteBtn" title="Delete the selected clip or gap (Delete)">🗑 <span>Delete</span></button>
+      <button class="tool" id="undoBtn" title="Undo">↶ <span>Undo</span></button>
+      <span class="grow"></span>
+      <button class="tool small" id="zoomOut" aria-label="Zoom out">−</button>
+      <span class="zoom-lbl">Zoom</span>
+      <button class="tool small" id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+    <div class="tl-scroll" id="tlScroll">
+      <div class="tl" id="tl">
+        <div class="ruler" id="ruler"></div>
+        <div class="track" id="track"></div>
+        <div class="playhead" id="playhead"><i></i></div>
+      </div>
+    </div>
+  </div>
+  <p class="rotate-tip">Tip: turn your phone sideways for a bigger timeline.</p>
+  <div class="stage-overlay" id="stageOverlay" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
+</section>
+
+<!-- 5. RESULTS -->
+<section id="results" class="screen">
+  <div class="results-wrap">
+    <div class="panel results-panel">
+      <p class="attempt-tag" id="attemptTag">OFFICIAL SCORE</p>
+      <div class="trophy" aria-hidden="true">🎬</div>
+      <h2 id="levelTitle">Pro Editor</h2>
+      <p class="who" id="resultsName"></p>
+      <div class="big-score"><b id="scoreNum">0</b><span>/ 100</span></div>
+      <ul class="bars" id="bars"></ul>
+      <div class="fb good"><b>✔ What went well</b><p id="fbGood"></p></div>
+      <div class="fb tip"><b>➜ Try this next time</b><p id="fbWork"></p></div>
+      <p class="save-status" id="saveStatus"></p>
+      <div class="results-actions">
+        <button class="btn btn-gold" id="againBtn">Play again (practice)</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</section>
+
+<noscript><p class="noscript">Timeline Rescue needs JavaScript turned on.</p></noscript>
+<script src="vendor/gsap.min.js"></script>
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
